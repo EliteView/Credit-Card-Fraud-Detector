@@ -16,8 +16,9 @@ st.write("Enter the transactions below to evaluate the probability score")
 @st.cache_resource
 def load_all_assets():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    file_names = ["Card_fraud_detector_model.pk1", "Labelencoder.pk1", "model_features.pk1"]
+    file_names = ["Card_fraud_detector_model.pk1", "LabelEncoder.pk1", "model_features.pk1"]
     return [joblib.load(os.path.join(script_dir, file)) for file in file_names]
+
 model, label, features = load_all_assets()
 
 try:
@@ -39,7 +40,7 @@ with col1:
     except:
         category_choice = ['entertainment','food_dining', 'gas_tranport', 'grocery_pos', 'health_fitness','home', 'kids_pet','misc_pos','shopping_pos','travel']
 
-    category = st.selectbox("Expenses category",'category choices')
+    category = st.selectbox("Expenses category", category_choice)
     gender = st.selectbox("Card_Holder Gender", ['M','F'])
     city_pop = st.number_input("City Popultion Size", min_value=10, max_value=5000000,value=5000,step=100)
 
@@ -123,17 +124,10 @@ profile_pic_url = f"https://github.com/{github_username}.png"
 
 footer_html = f"""
 <div style="display: flex; align-items:center; justify-content:center; gap:12px; margin-top:20px; padding-bottom:20px;">
-<img src="{profile_pic_url}" style="border-radius:50%; width:50px; height:50px; border:2px; solid #ff4b4b;">
+<img src="{profile_pic_url}" style="border-radius:50%; width:30px; height:30px; border:2px; solid #ff4b4b;">
 <span style="font-family: san-serif; color:#555555; font-size:16px;">
 Developed by <strong style="color: #ff4b4b;">{custom_name}</strong>
 </span>
     </div>
 """
 st.markdown(footer_html, unsafe_allow_html=True)
-
-    
-
-
-
-
-
