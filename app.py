@@ -124,7 +124,7 @@ profile_pic_url = f"https://github.com/{github_username}.png"
 
 footer_html = f"""
 <div style="display: flex; align-items:center; justify-content:center; gap:12px; margin-top:20px; padding-bottom:20px;">
-<img src="{profile_pic_url}" style="border-radius:50%; width:30px; height:30px; border:2px; solid #ff4b4b;">
+<img src="{profile_pic_url}" style="border-radius:50%; width:30px; height:30px; border:2px solid #ff4b4b;">
 <span style="font-family: san-serif; color:#555555; font-size:16px;">
 Developed by <strong style="color: #ff4b4b;">{custom_name}</strong>
 </span>
